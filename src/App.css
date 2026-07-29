@@ -1,38 +1,124 @@
-.App {
-  text-align: center;
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.app{
+height:100vh;
+background: url("https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1600&q=80") center/cover no-repeat;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.overlay{
+height:100%;
+background:rgba(0,0,0,.55);
+padding:30px 70px;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+color:white;
+margin-bottom:40px;
 }
 
-.App-link {
-  color: #61dafb;
+.navbar h2{
+font-size:30px;
+font-weight:700;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.navbar button{
+padding:12px 30px;
+border:none;
+border-radius:30px;
+background:#2563eb;
+color:white;
+font-size:16px;
+cursor:pointer;
+transition:.3s;
+}
+
+.navbar button:hover{
+background:#1d4ed8;
+transform:scale(1.05);
+}
+
+.hero{
+display:flex;
+justify-content:space-between;
+align-items:center;
+height:80%;
+}
+
+.hero-text{
+width:45%;
+color:white;
+}
+
+.hero-text h1{
+font-size:65px;
+line-height:75px;
+margin-bottom:20px;
+}
+
+.hero-text p{
+font-size:22px;
+opacity:.9;
+margin-bottom:40px;
+}
+
+.stats{
+display:flex;
+gap:25px;
+}
+
+.stats div{
+background:rgba(255,255,255,.15);
+backdrop-filter:blur(12px);
+padding:20px;
+border-radius:15px;
+width:150px;
+text-align:center;
+}
+
+.stats h3{
+font-size:26px;
+margin-bottom:8px;
+}
+
+.stats span{
+font-size:15px;
+}
+
+@media(max-width:1000px){
+
+.hero{
+flex-direction:column;
+justify-content:center;
+gap:40px;
+}
+
+.hero-text{
+width:100%;
+text-align:center;
+}
+
+.hero-text h1{
+font-size:45px;
+line-height:55px;
+}
+
+.stats{
+justify-content:center;
+flex-wrap:wrap;
+}
+
+.overlay{
+padding:20px;
+}
+
 }

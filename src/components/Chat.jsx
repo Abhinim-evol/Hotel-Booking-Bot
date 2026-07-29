@@ -1,11 +1,13 @@
 import { useState } from "react";
+import "../styles/Chat.css";
+import { FaPaperPlane, FaRobot } from "react-icons/fa";
 import { sendMessage } from "../services/api";
 
 function Chat() {
   const [messages, setMessages] = useState([
     {
       sender: "bot",
-      text: "👋 Welcome! How can I help you book a hotel today?"
+      text: "👋 Welcome to StayEase AI! How can I help you today?"
     }
   ]);
 
@@ -16,28 +18,19 @@ function Chat() {
 
     const userMessage = input;
 
-    // Add user's message
     setMessages((prev) => [
       ...prev,
-      {
-        sender: "user",
-        text: userMessage
-      }
+      { sender: "user", text: userMessage }
     ]);
 
     setInput("");
 
     try {
-      // Send message to Lex
-      const botReply = await sendMessage(userMessage);
+      const reply = await sendMessage(userMessage);
 
-      // Add bot's reply
       setMessages((prev) => [
         ...prev,
-        {
-          sender: "bot",
-          text: botReply
-        }
+        { sender: "bot", text: reply }
       ]);
     } catch (error) {
       console.error(error);
@@ -53,50 +46,41 @@ function Chat() {
   };
 
   return (
-    <div style={{ padding: "30px" }}>
-      <h2>🏨 Hotel Booking Chatbot</h2>
+    <div className="chat-container">
+      <div className="chat-header">
+        <div>
+          <FaRobot className="bot-icon" />
+          <span>StayEase Assistant</span>
+        </div>
 
-      <div
-        style={{
-          border: "1px solid gray",
-          height: "400px",
-          overflowY: "scroll",
-          padding: "15px",
-          marginBottom: "20px"
-        }}
-      >
+        <span className="status">🟢 Online</span>
+      </div>
+
+      <div className="chat-body">
         {messages.map((msg, index) => (
           <div
             key={index}
-            style={{
-              textAlign: msg.sender === "user" ? "right" : "left",
-              margin: "10px"
-            }}
+            className={msg.sender === "user" ? "user-msg" : "bot-msg"}
           >
-            <b>{msg.sender === "user" ? "You" : "Bot"}:</b> {msg.text}
+            {msg.text}
           </div>
         ))}
       </div>
 
-      <input
-        type="text"
-        placeholder="Type your message..."
-        value={input}
-        onChange={(e) => setInput(e.target.value)}
-        onKeyDown={(e) => {
-          if (e.key === "Enter") {
-            handleSend();
-          }
-        }}
-        style={{ width: "70%", padding: "10px" }}
-      />
+      <div className="chat-footer">
+        <input
+          placeholder="Type your message..."
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") handleSend();
+          }}
+        />
 
-      <button
-        onClick={handleSend}
-        style={{ padding: "10px 20px", marginLeft: "10px" }}
-      >
-        Send
-      </button>
+        <button onClick={handleSend}>
+          <FaPaperPlane />
+        </button>
+      </div>
     </div>
   );
 }
