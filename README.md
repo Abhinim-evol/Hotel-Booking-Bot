@@ -9,7 +9,7 @@ In the project directory, you can run:
 ### `npm start`
 
 Runs the app in the development mode.\
-Open (https://vercel.com/abhinim-evols-projects/hotel-booking-bot-evf4/EG2jSrw3NmYcopUzqxfE9wmQ6u6E) to view it in your browser.
+Open (https://hotel-booking-bot-evf4-vomna6nck-abhinim-evols-projects.vercel.app/) to view it in your browser.
 
 The page will reload when you make changes.\
 You may also see any lint errors in the console.
