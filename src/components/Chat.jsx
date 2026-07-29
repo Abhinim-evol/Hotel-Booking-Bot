@@ -1,5 +1,5 @@
 import { useState } from "react";
-import "../styles/Chat.css";
+import "../styles/chat.css";
 import { FaPaperPlane, FaRobot } from "react-icons/fa";
 import { sendMessage } from "../services/api";
 
